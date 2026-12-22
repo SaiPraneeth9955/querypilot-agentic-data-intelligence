@@ -19,8 +19,8 @@ Name the entry `querypilot`. On Unix, use `.venv/bin/python`. Keep the resolved 
 
 To verify the integration in Claude Desktop, ask:
 
-> Use QueryPilot to inspect the Commerce schema, then validate and run a read-only SQL query that counts paid orders. Give me the result and evidence ID.
+> Using the QueryPilot local MCP tools, list the datasets and inspect the Commerce schema. Write a read-only SQLite query that counts paid orders. Call `validate_sql` first and execute the SQL with `execute_readonly_query` only if validation passes. Save the returned evidence with `save_investigation`, then retrieve it with `get_query_evidence`. Report the exact SQL, count, evidence ID, and saved status from the tools.
 
 Check that Claude invokes the validation and execution tools and that the same evidence ID opens from Activity or `GET /api/evidence/{id}`. Claude may display its own tool permission prompt.
 
-The automated integration test starts the actual stdio server with the official Python MCP client, executes the SQL, rejects a prohibited mutation, checks argument validation and reads the same evidence through FastAPI. A manual Claude Desktop interaction is pending.
+The local Claude Desktop configuration was merged and read back with Concord and existing settings intact. The exact registered launch command passed independent stdio initialization, listed all nine tools and returned the dataset inventory. The automated integration test also verifies SQL execution, mutation rejection, argument validation and shared evidence through FastAPI. In-app execution awaits a Claude Desktop session.

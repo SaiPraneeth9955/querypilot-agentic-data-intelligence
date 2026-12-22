@@ -78,3 +78,7 @@ Docker resolves Ollama through `host.docker.internal`, which needs to be reachab
 - [Evaluation Lab screenshot](docs/media/evaluation.png)
 - [Mobile screenshot](docs/media/mobile.png)
 - [Claude Desktop and MCP setup](docs/claude-desktop.md)
+
+The configured Claude Desktop launch command passed an independent stdio check and exposed all nine MCP tools. In-app execution and evidence verification are pending a Claude Desktop session.
+
+[GitHub Actions](https://github.com/SaiPraneeth9955/querypilot-agentic-data-intelligence/actions)

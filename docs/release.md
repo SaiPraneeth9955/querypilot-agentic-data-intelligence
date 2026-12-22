@@ -5,12 +5,12 @@
 | Snapshots and SQL | 67 Python tests passed in a fresh locked environment. They cover all 36 executable reference queries, SQLite read-only enforcement, scoped access, prohibited statements, output limits and timeout/cancellation. |
 | AI workflow | Real Qwen2.5-Coder and Qwen3 inference, Nomic embedding retrieval, inspectable SQL decisions and genuine bounded repair. [Evaluation report](evaluation.md) |
 | Results and follow-ups | Fixture browser flows exercise dataset switching, a branch from a completed question, correction, unsafe-query rejection, evidence save, result inspection and CSV export. API integration also verifies JSON and Markdown exports. |
-| MCP | Real stdio client initialized the server, discovered nine tools, executed a bounded SQL read, confirmed rejection and invalid-argument handling, and opened the same result through HTTP. Manual Claude Desktop validation remains pending. |
+| MCP | The exact locally registered Claude Desktop launch command initialized over stdio, exposed nine tools and listed datasets. Concord and existing settings were preserved. The separate protocol integration test verifies execution, rejection, argument handling and shared evidence through HTTP. In-app execution is pending. |
 | Frontend | Ruff, ESLint and the production TypeScript/Vite build passed. Live Chrome capture shows local model generation, read-only validation, execution, an actual line chart, a blocked write and recorded evaluation cases. |
 | Accessibility | axe and keyboard checks across query results, schema, lab and narrow studio states. No screen-reader session or WCAG conformance audit. |
 | Reproducibility | Fresh Python 3.12 environment from uv.lock and isolated npm ci from package-lock.json. Python and npm advisory audits reported zero known vulnerabilities. |
 | Container | Local Docker build and fixture-mode HTTP smoke test passed. The container served the SPA and returned 24 SQLite result rows. The Docker-to-host Ollama connection was not included in the smoke test. |
-| CI and publication | GitHub Actions configuration is included. Hosted execution and publication remain pending authorization. |
+| CI and publication | GitHub Actions runs on pushes and pull requests. [Hosted workflow runs](https://github.com/SaiPraneeth9955/querypilot-agentic-data-intelligence/actions) |
 
 ## Known limitations
 
