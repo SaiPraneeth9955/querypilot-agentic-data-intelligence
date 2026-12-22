@@ -1,0 +1,14 @@
+.venv/
+.uv-cache/
+.npm-cache/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist/
+.qp-data/
+*.log
+.env
+private/
+playwright-report/
+test-results/

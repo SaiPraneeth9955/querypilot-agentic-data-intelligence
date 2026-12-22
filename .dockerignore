@@ -1,0 +1,13 @@
+.git
+.venv
+.uv-cache
+.npm-cache
+.qp-data
+node_modules
+dist
+private
+test-results
+playwright-report
+*.log
+.env
+docs/media
