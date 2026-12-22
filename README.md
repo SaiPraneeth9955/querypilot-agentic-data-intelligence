@@ -55,7 +55,7 @@ See the [evaluation report](docs/evaluation.md) for reference-result semantics, 
 
 ```powershell
 uv run --locked ruff check querypilot benchmarks tests
-uv run --locked pytest -q
+uv run --locked python -m pytest -q
 npm run lint
 npm run build
 npx playwright install chromium
