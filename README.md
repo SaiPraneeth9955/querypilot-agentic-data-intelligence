@@ -79,6 +79,6 @@ Docker resolves Ollama through `host.docker.internal`, which needs to be reachab
 - [Mobile screenshot](docs/media/mobile.png)
 - [Claude Desktop and MCP setup](docs/claude-desktop.md)
 
-The configured Claude Desktop launch command passed an independent stdio check and exposed all nine MCP tools. In-app execution and evidence verification are pending a Claude Desktop session.
+Claude Desktop executed a validated read-only query through QueryPilot MCP and saved the evidence. The result was **121 paid orders** in the synthetic Commerce snapshot. An independent MCP lookup retrieved the saved record, and a separate read-only SQLite query confirmed the count. [Claude Desktop verification](docs/release.md#claude-desktop-execution)
 
 [GitHub Actions](https://github.com/SaiPraneeth9955/querypilot-agentic-data-intelligence/actions)
