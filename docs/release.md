@@ -1,0 +1,36 @@
+# Release verification
+
+| Area | Observed evidence |
+| --- | --- |
+| Snapshots and SQL | 67 Python tests passed in a fresh locked environment. They cover all 36 executable reference queries, SQLite read-only enforcement, scoped access, prohibited statements, output limits and timeout/cancellation. |
+| AI workflow | Real Qwen2.5-Coder and Qwen3 inference, Nomic embedding retrieval, inspectable SQL decisions and genuine bounded repair. [Evaluation report](evaluation.md) |
+| Results and follow-ups | Fixture browser flows exercise dataset switching, a branch from a completed question, correction, unsafe-query rejection, evidence save, result inspection and CSV export. API integration also verifies JSON and Markdown exports. |
+| MCP | Real stdio client initialized the server, discovered nine tools, executed a bounded SQL read, confirmed rejection and invalid-argument handling, and opened the same result through HTTP. Manual Claude Desktop validation remains pending. |
+| Frontend | Ruff, ESLint and the production TypeScript/Vite build passed. Live Chrome capture shows local model generation, read-only validation, execution, an actual line chart, a blocked write and recorded evaluation cases. |
+| Accessibility | axe and keyboard checks across query results, schema, lab and narrow studio states. No screen-reader session or WCAG conformance audit. |
+| Reproducibility | Fresh Python 3.12 environment from uv.lock and isolated npm ci from package-lock.json. Python and npm advisory audits reported zero known vulnerabilities. |
+| Container | Local Docker build and fixture-mode HTTP smoke test passed. The container served the SPA and returned 24 SQLite result rows. The Docker-to-host Ollama connection was not included in the smoke test. |
+| CI and publication | GitHub Actions configuration is included. Hosted execution and publication remain pending authorization. |
+
+## Known limitations
+
+- A model can return a syntactically valid query that answers the wrong question. The evaluation checks that distinction. The live application has no reference answers for ad hoc questions.
+- Natural-language clarification remains model-dependent. Qwen3 often requested clarification on the sampled analytical questions. The fixed provider handles one live investigation per backend process, and cancellation cannot interrupt a model request that is already in flight.
+- The project ships SQLite snapshots and a single local workspace. There is no PostgreSQL fixture, remote connection onboarding, authentication, or tenant isolation. The built-in browser interface has no arbitrary SQL submission surface. Claude MCP can submit SQL through the same guard.
+- The included benchmark covers only a small held-out subset. The full 36-question held-out benchmark is reproducible but was not run. No Spider results are claimed.
+- The desktop capture uses real browser actions. Headless Chrome 159 reported 59.9 ms to DOMContentLoaded and 60.5 ms to load in a single local production preview navigation. There is no profiling comparison or measured memory-scaling curve. [Navigation sample](media/navigation.json)
+
+## Troubleshooting
+
+- **Provider offline**. Run `ollama list` and start `ollama serve` if the local API is stopped. Check the app's provider status and the Ollama server log when HTTP errors persist. Failed cases remain visible in the checkpoint. Rerunning the same experiment skips completed non-provider-error jobs.
+- **No model installed**. Confirm the exact tags in the README. Fixture mode is available for UI testing and is labeled.
+- **Backend not reachable**. Confirm Uvicorn is listening on loopback port 8000. The Vite development and preview servers proxy API traffic there.
+- **No evaluation rows**. The checked-in evidence is read from `docs/evidence`. Resume a local benchmark to add current runs.
+- **Claude reports disconnected**. Check that the command points to the repository's Python environment, `PYTHONPATH` resolves the project and `QP_DATA` matches the web instance. [MCP guide](claude-desktop.md)
+
+## Interview-ready résumé bullets
+
+- Built QueryPilot, a local text-to-SQL workbench spanning three relational schemas, with schema retrieval, structured Ollama generation and inspectable SQL revisions.
+- Implemented a shared read-only SQLite boundary used by web, evaluation and MCP, with AST checks, a SQLite authorizer and bounded resource usage.
+- Compared three generation policies on two local Qwen models with a frozen multi-schema suite, using reference-result checks that preserve duplicates, NULL semantics and requested ordering.
+- Added a dedicated repair prompt that recovered 4 of 6 injected SQL errors in a controlled comparison, up from 0 of 6 with the original general prompt.
